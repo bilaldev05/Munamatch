@@ -36,8 +36,26 @@ import 'package:munamatch/view/auth/verify_phone_screen.dart';
 import 'package:munamatch/view/info/religion_practice.dart';
 import 'package:munamatch/view/info/smoke_screen.dart';
 import 'package:munamatch/view/info/welcome_couple_sceen.dart';
+import 'package:munamatch/view/profile/chat_detail.dart';
+import 'package:munamatch/view/profile/chat_screen.dart';
+import 'package:munamatch/view/profile/children_selection.dart';
 import 'package:munamatch/view/profile/explore_screen.dart';
+import 'package:munamatch/view/profile/filter_screen.dart';
+import 'package:munamatch/view/profile/grewup_screen.dart';
+import 'package:munamatch/view/profile/id_verification.dart';
+import 'package:munamatch/view/profile/interest_selection.dart';
+import 'package:munamatch/view/profile/languages_screen.dart';
+import 'package:munamatch/view/profile/living_arrangements.dart';
+import 'package:munamatch/view/profile/location_selection.dart';
+import 'package:munamatch/view/profile/marriage_intention.dart';
+import 'package:munamatch/view/profile/match_success_screen.dart';
+import 'package:munamatch/view/profile/profession_screen.dart';
 import 'package:munamatch/view/profile/profile_card.dart';
+import 'package:munamatch/view/profile/profile_preview.dart';
+import 'package:munamatch/view/profile/report_screen.dart';
+import 'package:munamatch/view/profile/sect_selection.dart';
+import 'package:munamatch/view/profile/tagline_screen.dart';
+import 'package:munamatch/view/profile/view_profile_screen.dart';
 
 final GoRouter router = GoRouter(
   routes: [
@@ -231,6 +249,96 @@ final GoRouter router = GoRouter(
       path: '/explore_screen',
       name: 'explore',
       builder: (context, state) => const ExploreScreen(),
+    ),
+    GoRoute(
+      path: '/user_profile',
+      name: 'user',
+      builder: (context, state) => const ProfileScreen(),
+    ),
+    GoRoute(
+      path: '/chat_screen',
+      name: 'chat',
+      builder: (context, state) => const ChatScreen(),
+    ),
+    GoRoute(
+      path: '/chat_detail',
+      name: 'detail',
+      builder: (context, state) => const ChatDetailScreen(),
+    ),
+    GoRoute(
+      path: '/report_user',
+      name: 'report',
+      builder: (context, state) => const ReportUserScreen(),
+    ),
+    GoRoute(
+      path: '/profile_preview',
+      name: 'preview',
+      builder: (context, state) => const ProfilePreviewScreen(),
+    ),
+    GoRoute(
+      path: '/filter_screen',
+      name: 'filter',
+      builder: (context, state) => const FiltersScreen(),
+    ),
+    GoRoute(
+      path: '/id_verification',
+      name: 'idverification',
+      builder: (context, state) => const IdVerificationScreen(),
+    ),
+    GoRoute(
+      path: '/marriage_intention',
+      name: 'intention',
+      builder: (context, state) => const MarriageIntentionScreen(),
+    ),
+    GoRoute(
+      path: '/living_arrangements',
+      name: 'arrangements',
+      builder: (context, state) => const LivingArrangementsScreen(),
+    ),
+    GoRoute(
+      path: '/tagline_screen',
+      name: 'tagline',
+      builder: (context, state) => const TaglineScreen(),
+    ),
+    GoRoute(
+      path: '/languages_screen',
+      name: 'languages',
+      builder: (context, state) => const LanguagesScreen(),
+    ),
+    GoRoute(
+      path: '/sect_screen',
+      name: 'sect',
+      builder: (context, state) => const SectSelectionScreen(),
+    ),
+    GoRoute(
+      path: '/location_selection',
+      name: 'locationselection',
+      builder: (context, state) => const LocationSelectionScreen(),
+    ),
+    GoRoute(
+      path: '/grew_up',
+      name: 'grewup',
+      builder: (context, state) => const GrewUpInScreen(),
+    ),
+    GoRoute(
+      path: '/children',
+      name: 'child',
+      builder: (context, state) => const ChildrenSelectionScreen(),
+    ),
+    GoRoute(
+      path: '/profession',
+      name: 'professionselection',
+      builder: (context, state) => const ProfessionScreen(),
+    ),
+    GoRoute(
+      path: '/interest_selection',
+      name: 'interestselection',
+      builder: (context, state) => const InterestsSelectionScreen(),
+    ),
+    GoRoute(
+      path: '/match_success',
+      name: 'matchsuccess',
+      builder: (context, state) => const MatchSuccessScreen(),
     ),
   ],
 );

@@ -8,7 +8,7 @@ class CustomBottomNavBar extends StatelessWidget {
   const CustomBottomNavBar({super.key, required this.currentIndex});
 
   void _onItemTapped(BuildContext context, int index) {
-    if (index == currentIndex) return; // Avoid reloading the same tab
+    if (index == currentIndex) return;
 
     switch (index) {
       case 0:
@@ -21,10 +21,10 @@ class CustomBottomNavBar extends StatelessWidget {
         context.go('/munaSocial');
         break;
       case 3:
-        context.go('/chat');
+        context.go('/chat_screen');
         break;
       case 4:
-        context.go('/menu');
+        context.go('/user_profile');
         break;
     }
   }
@@ -70,7 +70,7 @@ class CustomBottomNavBar extends StatelessWidget {
           _buildNavItem(
             context,
             'lib/assets/icons/profile.svg',
-            "Menu",
+            "user",
             4,
             theme,
           ),

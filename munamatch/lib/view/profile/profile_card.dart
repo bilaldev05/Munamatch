@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:munamatch/theme/app_colors.dart';
 import 'package:munamatch/widget/nav_bar.dart';
 
@@ -71,20 +72,17 @@ class _ProfileCardScreenState extends State<ProfileCardScreen> {
                     ),
                   ),
 
-                  // Overlay for info + buttons
                   Positioned(
                     bottom: 0,
                     left: 0,
                     right: 0,
                     child: Stack(
                       children: [
-                        // Greyshade background
                         Positioned.fill(
                           child: Image.asset(
                             'lib/assets/images/greyshade.png',
                             fit: BoxFit.fill,
-                            height:
-                                300, // ⬅️ This extends the overlay without affecting padding
+                            height: 300,
                           ),
                         ),
 
@@ -188,14 +186,29 @@ class _ProfileCardScreenState extends State<ProfileCardScreen> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceEvenly,
                                 children: [
-                                  _buildCircleButton(
-                                    'lib/assets/icons/cross.svg',
+                                  GestureDetector(
+                                    onTap: () {
+                                      // Handle cross tap
+                                    },
+                                    child: _buildCircleButton(
+                                      'lib/assets/icons/cross.svg',
+                                    ),
                                   ),
-                                  _buildCircleButton(
-                                    'lib/assets/icons/star.svg',
+                                  GestureDetector(
+                                    onTap: () {
+                                      // Handle star tap
+                                    },
+                                    child: _buildCircleButton(
+                                      'lib/assets/icons/star.svg',
+                                    ),
                                   ),
-                                  _buildCircleButton(
-                                    'lib/assets/icons/tick.svg',
+                                  GestureDetector(
+                                    onTap: () {
+                                      context.pushNamed('matchsuccess');
+                                    },
+                                    child: _buildCircleButton(
+                                      'lib/assets/icons/tick.svg',
+                                    ),
                                   ),
                                 ],
                               ),
@@ -226,7 +239,7 @@ class _ProfileCardScreenState extends State<ProfileCardScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: MunamatchColors.onPrimary,
+        color: MunamatchColors.onPrimary.withOpacity(0.4),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(

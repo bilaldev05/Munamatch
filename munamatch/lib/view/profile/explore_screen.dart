@@ -40,9 +40,7 @@ class ExploreScreen extends StatelessWidget {
             unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold),
             indicator: UnderlineTabIndicator(
               borderSide: BorderSide(
-                color: theme.colorScheme.onSurface.withOpacity(
-                  0.4,
-                ), // reduced opacity
+                color: theme.colorScheme.onSurface.withOpacity(0.4),
                 width: 6.0,
               ),
               insets: const EdgeInsets.symmetric(horizontal: 16.0),
