@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bilal — Full Stack Developer</title>
+
+  <!-- Google font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Bilal — Full Stack Developer (Python • Firebase • Flutter). Portfolio." />
+</head>
+<body>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container navrow">
+      <div class="brand">
+        <h1>Bilal</h1>
+        <p class="muted">Full Stack Developer &amp; Problem Solver</p>
+      </div>
+
+      <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="hero" class="panel hero">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <h2>Hello — I’m <span class="accent">Bilal</span></h2>
+          <p class="lead">I build robust, scalable web and mobile applications using Python, Firebase and Flutter. I focus on clean architecture, performant UI and delightful user experience.</p>
+          <p class="cta-row">
+            <a class="btn" href="#projects">View Projects</a>
+            <a class="btn ghost" href="mailto:bilal.developer05@gmail.com">Contact Me</a>
+          </p>
+        </div>
+        <div class="hero-right">
+          <!-- simple profile card / placeholder - replace with image if you want -->
+          <div class="card profile-card">
+            <div class="avatar">B</div>
+            <h3>Bilal</h3>
+            <p class="muted small">Full Stack Developer</p>
+            <ul class="skill-pill-list">
+              <li>Python</li><li>Firebase</li><li>Flutter</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="panel">
+      <div class="container reveal">
+        <h2>About Me</h2>
+        <p>I’m Bilal, a full stack developer with experience building cross-platform mobile apps and server-side systems. I solve real problems by shipping maintainable code and simple, user-friendly interfaces. I enjoy automation, performance tuning and clean software design.</p>
+      </div>
+    </section>
+
+    <section id="skills" class="panel dark">
+      <div class="container reveal">
+        <h2>Skills</h2>
+        <div class="skills-grid">
+          <div class="skill">Python</div>
+          <div class="skill">Flutter & Dart</div>
+          <div class="skill">Firebase</div>
+          <div class="skill">Node.js / Express</div>
+          <div class="skill">HTML & CSS</div>
+          <div class="skill">REST APIs / GraphQL</div>
+          <div class="skill">MongoDB / SQL</div>
+          <div class="skill">Git & CI/CD</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="panel">
+      <div class="container reveal">
+        <h2>Selected Projects</h2>
+        <p class="muted">(Click any project to view code or live demo — update links in the HTML)</p>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card">
+            <h3>Munamatch App</h3>
+            <p class="project-desc">Cross-platform dating app built with Flutter, Firestore and a Python backend for matching logic and notifications.</p>
+            <p class="project-meta">Tech: Flutter • Firebase • Python</p>
+            <p class="project-links">
+              <a href="#" target="_blank">View Code</a>
+              <a href="#" target="_blank">Live Demo</a>
+            </p>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card">
+            <h3>Portfolio Website</h3>
+            <p class="project-desc">This portfolio — responsive, fast, and deployed via GitHub Pages. Built from a clean template and customized to show projects.</p>
+            <p class="project-meta">Tech: HTML • CSS • JS</p>
+            <p class="project-links">
+              <a href="#" target="_blank">View Code</a>
+              <a href="#" target="_blank">Live</a>
+            </p>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card">
+            <h3>E‑commerce Platform</h3>
+            <p class="project-desc">Secure ecommerce backend and admin dashboard with order management and payment integration.</p>
+            <p class="project-meta">Tech: Node.js • MongoDB • Firebase Auth</p>
+            <p class="project-links">
+              <a href="#" target="_blank">View Code</a>
+            </p>
+          </article>
+
+          <!-- add more project-card blocks as you get new projects -->
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="panel dark">
+      <div class="container reveal">
+        <h2>Contact</h2>
+        <p>If you'd like to work together or see the code for any project, email me at <a href="mailto:bilal.developer05@gmail.com">bilal.developer05@gmail.com</a> or find me on GitHub.</p>
+        <p class="socials">
+          <a href="https://github.com/bilaldev05" target="_blank">GitHub</a> •
+          <a href="#" target="_blank">LinkedIn</a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="year"></span> Bilal — Full Stack Developer</small>
+    </div>
+  </footer>
+
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href.length > 1) {
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    // simple reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(entry.isIntersecting) entry.target.classList.add('visible');
+      }
+    }, {threshold: 0.12});
+    revealEls.forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
